@@ -11,6 +11,7 @@
 .masthead nav a.active, .masthead nav a.router-link-exact-active { border-color: var(--accent); color: var(--fg); font-weight: 600; }
 .switch-role { display: flex; align-items: center; gap: 8px; font-size: 12px; white-space: nowrap; color: var(--muted); }
 .switch-role select { min-height: 35px; font-size: 13px; padding: 5px 8px; }
+.reset-demo { min-height: 35px; padding: 4px 12px; font-size: 12px; white-space: nowrap; background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 2px; }
 main { max-width: 1320px; margin: auto; padding: 46px 29px 60px; }
 .page-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 23px; }
 .page-heading h1 { font-size: clamp(32px,4vw,55px); margin-bottom: 5px; }

@@ -14,6 +14,52 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
+export type Snapshot = {
+  id: string
+  at: string
+  scenario: string
+  parameters: Parameters
+  inputs: string[]
+  result: Result
+  /** 提交时携带的幂等键：同一笔交班重试不会重复占位。 */
+  requestId?: string
+  /** 本批同名点数量（如墙面远看的 600 个同名点）。 */
+  pointCount?: number
+}
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+/** 被腾出平板的未签旧稿去向，只保留轻量台账，不占三份完整记录的配额。 */
+export type ArchiveEntry = {
+  runId: string
+  requestId?: string
+  scenario: string
+  at: string
+  archivedAt: string
+  reason: string
+  destination: string
+  signed: boolean
+}
+/** 一次演算提交的留档答复。 */
+export type RunReceipt = {
+  ok: boolean
+  error?: string
+  runId?: string
+  /** 命中同一幂等键且原记录仍在留档：直接复用。 */
+  reused?: boolean
+  /** 命中同一幂等键但原记录已被腾出：随附其台账去向。 */
+  alreadyArchived?: ArchiveEntry
+  /** 三份留档均为受保护签发记录，无位可腾。 */
+  rejected?: boolean
+  evicted?: ArchiveEntry[]
+  /** 从点下计算到收到留档答复的等待毫秒数。 */
+  elapsedMs?: number
+  capacity: { used: number; limit: number; signed: number }
+}
+export type State = {
+  items: Item[]
+  runs: Snapshot[]
+  handoffs: Handoff[]
+  archives: ArchiveEntry[]
+  role: Role
+  /** 存储版本，供旧版本地状态迁移。 */
+  version: 2
+}

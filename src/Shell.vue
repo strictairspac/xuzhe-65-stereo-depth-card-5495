@@ -9,6 +9,9 @@ const error = ref('')
 function updateRole(event: Event) {
   error.value = workspace.role((event.target as HTMLSelectElement).value as Role)
 }
+function resetDemo() {
+  error.value = workspace.resetDemo()
+}
 </script>
 
 <template>
@@ -19,6 +22,7 @@ function updateRole(event: Event) {
       <label class="switch-role">演示身份<select :value="app.state.role" @change="updateRole">
         <option v-for="item in roles" :key="item.value" :value="item.value">{{ item.label }}</option>
       </select></label>
+      <button type="button" class="reset-demo" title="恢复交班前的三份完整记录" @click="resetDemo">重置交班基线</button>
     </header>
     <p v-if="error" class="feedback" role="alert">{{ error }}</p>
     <RouterView />
